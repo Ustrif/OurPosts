@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+@if (User?.Identity?.IsAuthenticated == true)
+{
+    <div class="container mt-5 pt-5 text-center">
+        <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Hoş Geldin, @(User?.Identity?.Name ?? "Kullanıcı")!</h1>
+                <p class="col-md-8 mx-auto fs-5 text-muted mt-3">
+                    Yazmaya kaldığın yerden devam etmek, yeni bir gönderi oluşturmak veya
+                    başkalarının neler yazdığını keşfetmek için blog akışına geçebilirsin.
+                </p>
+                <div class="mt-4">
+                    <a href="/BlogPost/Index" class="btn btn-primary btn-lg px-4 rounded-pill">Blog Akışına Git</a>
+                    <a href="/BlogPost/Create" class="btn btn-outline-success btn-lg px-4 rounded-pill ms-2">Yeni Yazı Ekle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container px-4 py-5 my-5 text-center">
+        <h1 class="display-4 fw-bold text-dark mb-3">Düşüncelerini Özgürce Paylaş</h1>
+        <div class="col-lg-6 mx-auto">
+            <p class="lead mb-4 text-muted">
+                Kendine ait bir alan yarat. İster herkesin okuyabileceği yazılar kaleme al,
+                ister sadece senin görebileceğin kişisel notlar oluştur.
+                Hemen aramıza katıl ve yazmaya başla!
+            </p>
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <a href="/User/Register" class="btn btn-primary btn-lg px-4 gap-3 rounded-pill shadow-sm">Kayıt Ol</a>
+                <a href="/User/Login" class="btn btn-outline-secondary btn-lg px-4 rounded-pill shadow-sm">Giriş Yap</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container px-4 py-4" id="featured-3">
+        <div class="row g-4 py-5 row-cols-1 row-cols-lg-3 border-top">
+            <div class="feature col text-center">
+                <div class="d-inline-flex align-items-center justify-content-center fs-1 mb-3">
+                    📝
+                </div>
+                <h3 class="fs-4 text-dark">Kolayca Yaz</h3>
+                <p class="text-muted">Sade ve kullanışlı arayüzümüzle sadece içeriğine odaklan. Karmaşık ayarlarla uğraşmadan fikirlerini anında dijitale dök.</p>
+            </div>
+            <div class="feature col text-center">
+                <div class="d-inline-flex align-items-center justify-content-center fs-1 mb-3">
+                    🔒
+                </div>
+                <h3 class="fs-4 text-dark">Gizliliğini Koru</h3>
+                <p class="text-muted">Her yazını herkesin görmesine gerek yok. İstediğin yazıları 'Gizli' olarak işaretle, güvenle sadece sen oku.</p>
+            </div>
+            <div class="feature col text-center">
+                <div class="d-inline-flex align-items-center justify-content-center fs-1 mb-3">
+                    🌍
+                </div>
+                <h3 class="fs-4 text-dark">Dünyaya Açıl</h3>
+                <p class="text-muted">Herkese açık yazılarınla diğer okuyuculara ulaş. Fikirlerini paylaş, okunma heyecanını yaşa ve kendi blog arşivini oluştur.</p>
+            </div>
+        </div>
+    </div>
+}

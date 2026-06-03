@@ -1,0 +1,68 @@
+﻿@model IEnumerable<OurPosts.Models.BlogPost>
+
+@{
+    ViewData["Title"] = "Yazılarım";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <h2 class="fw-bold text-dark">Benim Yazılarım</h2>
+                <a href="/BlogPost/Create" class="btn btn-primary rounded-pill px-3">+ Yeni Yazı</a>
+            </div>
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-warning text-center py-4 shadow-sm rounded-3">
+                    <p class="mb-0 fw-semibold">Henüz hiç yazı eklemediniz.</p>
+                </div>
+            }
+            else
+            {
+                <div class="list-group shadow-sm">
+                    @foreach (var post in Model)
+                    {
+                        <a href="/BlogPost/Details/@post.Id" class="list-group-item list-group-item-action p-4 border-0 border-bottom">
+                            <div class="d-flex w-100 justify-content-between align-items-center mb-2">
+                                <h4 class="mb-0 fw-bold text-dark">@post.Title</h4>
+
+                                <small class="text-muted text-end">
+                                    @post.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                                </small>
+                            </div>
+
+                            <p class="mb-2 text-secondary">
+                                @if (post.Content?.Length > 75)
+                                {
+                                    @(post.Content.Substring(0, 75) + "...")
+                                }
+                                else
+                                {
+                                    @post.Content
+                                }
+                            </p>
+
+                            <div>
+                                @if (post.IsPrivate)
+                                {
+                                    <span class="badge bg-warning text-dark border border-warning rounded-pill">
+                                        🔒 Gizli Yazı
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success text-white rounded-pill">
+                                        🌍 Herkese Açık
+                                    </span>
+                                }
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

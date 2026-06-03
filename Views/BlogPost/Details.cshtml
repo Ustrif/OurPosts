@@ -1,0 +1,53 @@
+﻿@model OurPosts.Models.BlogPost
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+
+            <div class="card shadow-sm border-0 rounded-3 mb-4">
+                <div class="card-body p-lg-5 p-4">
+
+                    <h1 class="fw-bold mb-3 text-dark">
+                        @Model.Title
+                    </h1>
+
+                    <div class="d-flex flex-wrap align-items-center mb-4 text-muted border-bottom pb-3">
+                        <div class="me-4 mb-2 mb-sm-0">
+                            <span>✍️ Yazar:</span>
+                            <strong class="text-dark">@(Model.User?.Username ?? "Anonim")</strong>
+                        </div>
+                        <div class="me-4 mb-2 mb-sm-0">
+                            <span>📅 Tarih:</span>
+                            @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+
+                        @if (Model.IsPrivate)
+                        {
+                            <div class="ms-auto mt-2 mt-sm-0">
+                                <span class="badge bg-warning text-dark border border-warning px-3 py-2 rounded-pill">
+                                    🔒 Sadece Sen Görebilirsin
+                                </span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="fs-5 text-secondary" style="white-space: pre-wrap; line-height: 1.8;">
+                        @Model.Content
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <a href="/BlogPost/Index" class="btn btn-outline-secondary rounded-pill px-4">
+                    ← Tüm Yazılara Dön
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

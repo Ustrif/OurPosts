@@ -1,0 +1,54 @@
+﻿@model OurPosts.DTOs.UserRegisterDto
+
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4">Hesap Oluştur</h3>
+
+                    <form asp-controller="User" asp-action="Register" method="post">
+                        
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Username" class="control-label fw-bold mb-1">Kullanıcı Adı</label>
+                            <input asp-for="Username" class="form-control" placeholder="Bir kullanıcı adı belirleyin" />
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Email" class="control-label fw-bold mb-1">E-posta Adresi</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="E-posta adresinizi girin" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Password" class="control-label fw-bold mb-1">Şifre</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Şifrenizi belirleyin" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Kayıt Ol</button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a href="/User/Login" class="text-decoration-none small">Zaten bir hesabın var mı? Giriş yap!</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
